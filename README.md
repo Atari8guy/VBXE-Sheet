@@ -8,7 +8,7 @@ An 80-column spreadsheet for the Atari 8-bit with the VBXE video upgrade.
 
 - **SynCalc compatible**: uses SynCalc's file format, so old sheets load straight in and sheets you save still open in SynCalc
 - **80 columns**: far more of your sheet on screen at once
-- **Mouse-driven menus**: a menu bar with drop-down menus, used with an Atari ST mouse
+- **Optional Mouse-driven menus**: a menu bar with drop-down menus, when paired with an Atari ST mouse
 - **Smarter formulas**: supports NOT inside @IF and calculates nested @IF statements properly
 - **Your choice of DOS**: runs under MyDOS or SpartaDOS X
 
