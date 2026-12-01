@@ -15,7 +15,7 @@ An 80-column spreadsheet for the Atari 8-bit with the VBXE video upgrade.
 ## Requirements
 
 - 64K Atari 8-bit with VBXE (NTSC or PAL)
-- Atari ST mouse
+- Atari ST mouse (optional)
 - MyDOS or SpartaDOS X
 
 ## Files
