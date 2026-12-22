@@ -28,6 +28,11 @@ An 80-column spreadsheet for the Atari 8-bit with the VBXE video upgrade.
 | `VBS.XEX` | The program |
 | `VBXE Sheet User Manual.pdf` | Full user manual |
 | `VBXE Sheet Quick Reference.pdf` | Quick reference card |
+| `source/` | The full 6502 source, test tools and manual source |
+
+## Building from source
+
+VBXE Sheet is written in 6502 assembly for [MADS](https://github.com/tebe6502/Mad-Assembler). With `mads` on your path, run `build.sh` (or `build.bat` on Windows) in the `source` folder; it writes `build/vbs.xex`, byte for byte the same as the `VBS.XEX` here. `source/README.md` has the development notes, milestone by milestone, and `source/tools` the Python simulator and tests used to check each build.
 
 ## How it was made
 

@@ -1,0 +1,5 @@
+build/
+__pycache__/
+*.pyc
+doc/manual-src/pass*
+doc/manual-src/pages*.json
