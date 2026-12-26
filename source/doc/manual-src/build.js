@@ -144,7 +144,7 @@ const titlePage = [
     children: [new TextRun({ text: 'The 80-column spreadsheet for Atari 8-bit computers with VBXE', font: HEAD, size: 28, color: GREY })] }),
   new Paragraph({ spacing: { before: 480, after: 480 }, alignment: AlignmentType.CENTER, children: [img('../screenshots/01_main.png', 6.5)] }),
   new Paragraph({ spacing: { before: 600, after: 80 }, children: [new TextRun({ text: 'User Manual', font: HEAD, size: 44, bold: true, color: NAVY })] }),
-  new Paragraph({ spacing: { after: 80 }, children: [new TextRun({ text: 'Version 1.0  ·  November 2026', font: HEAD, size: 24, color: GREY })] }),
+  new Paragraph({ spacing: { after: 80 }, children: [new TextRun({ text: 'Version 1.0.1  ·  December 2026', font: HEAD, size: 24, color: GREY })] }),
   new Paragraph({ spacing: { before: 1200, after: 0 }, children: [new TextRun({ text: 'Reads and writes SynCalc worksheets  ·  MyDOS and SpartaDOS X  ·  ST mouse  ·  NTSC and PAL', font: HEAD, size: 18, color: GREY })] }),
 ];
 

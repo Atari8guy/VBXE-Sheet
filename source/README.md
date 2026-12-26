@@ -1,4 +1,4 @@
-# VBXE Sheet - Version 1.0
+# VBXE Sheet - Version 1.0.1
 
 An 80-column, SynCalc-compatible spreadsheet for Atari 8-bit computers with a
 VBXE, under MyDOS or SpartaDOS X, with an ST mouse and dropdown menus.
@@ -1012,7 +1012,7 @@ the main program's s_on / s_off are gone (6 bytes back: 9 free now).
 Tested by tools/m10htest.py (both wordings, before and after choosing)
 and m5ctest.py (Auto recalc On, By rows Off); every test passes.
 
-## Stripes above and below the screen during disk access (fixed after Version 1.0)
+## Stripes above and below the screen during disk access (Version 1.0.1)
 
 Brett saw stripes of garbage above the menu bar and below the status line
 while a file loaded or saved. Two changes:

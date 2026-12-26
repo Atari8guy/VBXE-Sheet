@@ -3,3 +3,5 @@ __pycache__/
 *.pyc
 doc/manual-src/pass*
 doc/manual-src/pages*.json
+doc/manual-src/VBXE Sheet User Manual.*
+doc/manual-src/qref.pdf

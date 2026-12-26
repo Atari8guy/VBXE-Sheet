@@ -69,12 +69,12 @@ t       dta 0
 .endp
 
 about_tab                       ; row, column (centred on column 40), text
-        dta 7, 29, a(s_ab1)
+        dta 7, 28, a(s_ab1)
         dta 8, 25, a(s_ab2)
         dta 10, 22, a(s_ab3)
         dta 14, 30, a(s_ab4)
         dta 0
-s_ab1   dta d'VBXE Sheet  Version 1.0',$FF
+s_ab1   dta d'VBXE Sheet  Version 1.0.1',$FF
 s_ab2   dta d'80-column spreadsheet for VBXE',$FF
 s_ab3   dta d'Reads and writes SynCalc worksheets',$FF
 s_ab4   dta d'Press a key or click',$FF

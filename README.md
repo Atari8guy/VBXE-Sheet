@@ -2,7 +2,7 @@
 
 An 80-column spreadsheet for the Atari 8-bit with the VBXE video upgrade.
 
-**Version 1.0** · AI-coded (Claude Opus 5.5)
+**Version 1.0.1** · AI-coded (Claude Opus 5.5)
 
 ## Features
 
@@ -17,7 +17,8 @@ An 80-column spreadsheet for the Atari 8-bit with the VBXE video upgrade.
 
 ## Changes
 
-- **26 Dec 2026**: fixed stripes of garbage above the menu bar and below the status line while a file loads or saves (seen with banked memory in use). `VBS.XEX` updated.
+- **1.0.1** (26 Dec 2026): fixes stripes of garbage above the menu bar and below the status line while a file loads or saves (seen with banked memory in use).
+- **1.0**: first release.
 
 ## Requirements
 
