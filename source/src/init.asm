@@ -54,6 +54,11 @@ lp     lda xdl,y
         sta XDL_CPU,y
         dey
         bpl lp
+        ldy #dl_len-1           ; and ANTIC's display list, at ANTIC_DL
+dl      lda dl_data,y
+        sta ANTIC_DL,y
+        dey
+        bpl dl
         rts
 
 ; palette_load: program palette 1 from pal_table (index, r, g, b; $FF ends)
@@ -88,15 +93,28 @@ done   rts
 .endp
 ; ---------------------------------------------------------------------------
 ; XDL: 24 blank lines (matches the normal ANTIC top border), then
-; 192 lines (24 rows x 8) of 80-column text from SCR_VRAM.
-XDL_TEXT = XDLC_TMON | XDLC_RPTL | XDLC_OVADR | XDLC_CHBASE | XDLC_OVATT | XDLC_END
+; 192 lines (24 rows x 8) of 80-column text from SCR_VRAM, then the overlay
+; off for the rest of the frame. (Ending the XDL on the text entry left text
+; mode on below the status line and in the top overscan, showing the VRAM
+; after the screen: the scratch row 24 and the file box's work, as garbage.)
+XDL_TEXT = XDLC_TMON | XDLC_RPTL | XDLC_OVADR | XDLC_CHBASE | XDLC_OVATT
 xdl
         dta a(XDLC_OVOFF | XDLC_RPTL), 23
         dta a(XDL_TEXT), SCR_ROWS*8-1
         dta l(SCR_VRAM), h(SCR_VRAM), ^SCR_VRAM, a(SCR_PITCH)  ; OVADR + step
         dta FONT_VRAM / $800                                   ; CHBASE
         dta OVW_NORMAL | OV_PAL1 | PF_PAL0, $FF                ; OVATT
+        dta a(XDLC_OVOFF | XDLC_END)                           ; then nothing
 xdl_len = * - xdl
+
+; ANTIC's display list: blank lines only, at ANTIC_DL ($9C00, outside
+; $4000-$7FFF: SpartaDOS X and RAM disks switch extended memory banks in
+; there during disk access, and ANTIC, if it sees the bank, read a different
+; display list and showed garbage above and below the VBXE screen)
+dl_data
+        :3 dta $70              ; (JVB waits for the next frame: the rest stays blank)
+        dta $41, a(ANTIC_DL)
+dl_len = * - dl_data
 
 pal_table                       ; (at most 256 bytes: palette_load counts in X)
         dta $01, 200,200,200,  $81,  32, 34, 44     ; cell: light grey on charcoal

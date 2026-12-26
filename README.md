@@ -15,6 +15,10 @@ An 80-column spreadsheet for the Atari 8-bit with the VBXE video upgrade.
 - **Folders in the file box**: browse folders, make new ones (Ctrl+N), delete empty ones, and delete or rename files without leaving the program
 - **Your choice of DOS**: runs under MyDOS or SpartaDOS X
 
+## Changes
+
+- **26 Dec 2026**: fixed stripes of garbage above the menu bar and below the status line while a file loads or saves (seen with banked memory in use). `VBS.XEX` updated.
+
 ## Requirements
 
 - 64K Atari 8-bit with VBXE (NTSC or PAL)

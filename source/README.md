@@ -1011,3 +1011,25 @@ gives the other state items " On" / " Off" (shared mst_on, mst_off), and
 the main program's s_on / s_off are gone (6 bytes back: 9 free now).
 Tested by tools/m10htest.py (both wordings, before and after choosing)
 and m5ctest.py (Auto recalc On, By rows Off); every test passes.
+
+## Stripes above and below the screen during disk access (fixed after Version 1.0)
+
+Brett saw stripes of garbage above the menu bar and below the status line
+while a file loaded or saved. Two changes:
+
+- **ANTIC's display list moved to $9C00.** It was at $7FF1, inside
+  $4000-$7FFF, where SpartaDOS X and RAM disks switch extended memory banks
+  in during disk access; when ANTIC saw the bank it read a different display
+  list and drew garbage in the borders, where the VBXE overlay is off. The
+  six bytes (3 blank lines, JVB) are now copied to ANTIC_DL = $9C00 by
+  xdl_load in the init overlay: outside the banked window, past the
+  overlay area ($9000-$9BFF) and below the multiply's work areas at $9C20.
+  This was the fix that worked on real hardware.
+- **The XDL ends with the overlay off.** It used to end on the text entry,
+  and the card keeps the last mode to the end of the frame; it now adds an
+  OVOFF | END entry. The simulator (vbxesim.render) now draws that
+  continuation as the card does.
+
+Testing: tools/m11atest.py (borders blank on the sheet, after a save, and
+with text in the VRAM rows after the screen; the display list at $9C00,
+outside $4000-$7FFF and intact after a save). Every earlier test passes.

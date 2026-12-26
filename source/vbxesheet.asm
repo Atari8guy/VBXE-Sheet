@@ -33,9 +33,9 @@ found   lda SDLSTL              ; remember the DOS screen
         jsr draw_frame
         jsr view_draw
         jsr wait_vbl
-        lda #<antic_dl          ; ANTIC shows only blank lines behind the overlay
+        lda #<ANTIC_DL          ; ANTIC shows only blank lines behind the overlay
         sta SDLSTL
-        lda #>antic_dl
+        lda #>ANTIC_DL
         sta SDLSTH
         lda #0
         sta COLOR4
@@ -314,7 +314,10 @@ old_bk  dta 0
 ; top of the overlay area (every overlay ends below fpw_tab; an overlay
 ; loaded later may overwrite it, which is fine) and the OS's display list at
 ; $9C20-$9C3F (unused once VBXE Sheet has the display; E: rebuilds it)
-fpw_tab = $9B90                 ; T[1..9], H[1..9] (108 bytes)
+fpw_tab = $9B90                 ; T[1..9], H[1..9] (108 bytes, to $9BFB)
+ANTIC_DL = $9C00                ; ANTIC's display list (6 bytes; init.asm puts it
+                                ; there: outside the banked $4000-$7FFF, and
+                                ; below the work areas at $9C20)
 fpw_mb  = $9C20                 ; multiplier (5)
 fpw_pb  = $9C25                 ; PL, PH (20) - multiply
 fpw_rem = $9C25                 ; remainder (6) - divide
@@ -322,17 +325,8 @@ fpw_quo = $9C2B                 ; quotient (6) - divide
 fpa_w   = $9C39                 ; the other operand (6) - add
 fpa_e   = $9C3F                 ; (1)
 
-; ANTIC display list: blank lines only (kept inside one 1K block: it must
-; start at or after $7C00 and end by $8000)
-antic_dl
-        :3 dta $70              ; (JVB waits for the next frame: the rest stays blank)
-        dta $41, a(antic_dl)
-
         .if * > $8000
         .error 'program code runs into the MEMAC window at $8000'
-        .endif
-        .if antic_dl < $7C00
-        .error 'the display list would cross a 1K boundary'
         .endif
 
 

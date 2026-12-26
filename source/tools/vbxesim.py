@@ -577,6 +577,20 @@ def render(m, out):
                         img.putpixel((col * 8 + b, y), fg if bits & (0x80 >> b) else bg)
             y += 1
         if c & 0x8000:
+            # the card keeps the last entry's mode after the XDL ends, to the end of the frame
+            ln = lines
+            while c & 0x01 and not c & 0x04 and y < 240:
+                row, sub = divmod(ln, 8)
+                for col in range(80):
+                    a = ovadr + row * step + col * 2
+                    ch, at = v[a], v[a + 1]
+                    bits = v[chbase + ch * 8 + sub]
+                    fg = m.pal[pal][at & 0x7F]
+                    bg = m.pal[pal][at] if at & 0x80 else (0, 0, 0)
+                    for b in range(8):
+                        img.putpixel((col * 8 + b, y), fg if bits & (0x80 >> b) else bg)
+                y += 1
+                ln += 1
             break
     img = img.resize((1280, 480), Image.NEAREST)
     img.save(out)
